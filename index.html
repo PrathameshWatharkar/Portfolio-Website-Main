@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio</title>
+<meta name="description" content="Portfolio of Prathamesh Prashant Watharkar, a Computer Science Engineering student and aspiring Full Stack Java Developer: projects, internship, skills and resume.">
+<style>
+/* ===== Theme tokens ===== */
+:root{--bg:#0d1424;--panel:#141e33;--line:#263452;--text:#e8edf7;--muted:#9aa8c2;--accent:#ffb454;--link:#7cc4ff;--on:#1b1204}
+[data-theme="light"]{--bg:#f6f8fc;--panel:#fff;--line:#d7dfec;--text:#131c2e;--muted:#4d5b75;--accent:#a85a00;--link:#0a62b3;--on:#fff}
+/* ===== Base ===== */
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{background:var(--bg);color:var(--text);font:16px/1.65 "Segoe UI",system-ui,sans-serif;overflow-wrap:anywhere}
+a{color:var(--link)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{width:min(1040px,100% - 40px);margin:auto}
+h1,h2,h3{line-height:1.2}
+h1{font-size:clamp(2.2rem,6vw,3.8rem);letter-spacing:-.02em}
+h2{font-size:1.8rem;margin-bottom:24px}
+section{padding:72px 0;border-bottom:1px solid var(--line)}
+p+p{margin-top:12px}
+ul{padding-left:20px}
+.muted{color:var(--muted)}
+/* ===== Header and navigation ===== */
+header{position:sticky;top:0;z-index:9;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:12px;min-height:64px}
+.logo{font-weight:700;color:var(--text);text-decoration:none;margin-right:auto}
+nav{display:flex;gap:14px}
+nav a{color:var(--muted);text-decoration:none;font-size:.9rem;border-bottom:2px solid transparent}
+nav a.active,nav a:hover{color:var(--text);border-color:var(--accent)}
+.icon{background:none;border:1px solid var(--line);color:var(--text);border-radius:8px;width:40px;height:40px;cursor:pointer;display:grid;place-items:center}
+#menu{display:none}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* ===== Hero ===== */
+.hero{display:grid;grid-template-columns:1fr auto;gap:48px;align-items:center;padding:88px 0}
+.hero h1+p{font-size:1.3rem;color:var(--accent);margin:12px 0}
+.hero .muted{max-width:60ch}
+.avatar{width:250px;height:250px;border-radius:32px;border:2px solid var(--accent);background:var(--panel);display:grid;place-items:center;overflow:hidden;font-size:4rem;font-weight:700}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:8px;border:1px solid var(--line);color:var(--text);text-decoration:none;font-weight:600;transition:transform .2s,border-color .2s}
+.btn:hover{transform:translateY(-2px);border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on)}
+/* ===== Cards, tags, timeline ===== */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:20px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px;transition:border-color .2s,transform .2s}
+.card h3{margin-bottom:10px}
+.project{display:flex;flex-direction:column;gap:12px}
+.project:hover{border-color:var(--accent);transform:translateY(-4px)}
+.project .btn{margin-top:auto;justify-content:center}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tags span{border:1px solid var(--line);border-radius:6px;padding:2px 10px;font-size:.85rem}
+.status{color:var(--accent);font-weight:600;font-size:.9rem}
+.timeline{border-left:3px solid var(--accent);padding-left:24px}
+/* ===== Footer, back to top, reveal ===== */
+footer{padding:32px 0;text-align:center}
+#top{position:fixed;right:18px;bottom:18px;background:var(--panel);display:none}
+#top.show{display:grid}
+.js .reveal{opacity:0;transform:translateY(16px);transition:.5s}
+.js .reveal.in{opacity:1;transform:none}
+/* ===== Responsive ===== */
+@media(max-width:960px){
+  #menu{display:grid}
+  nav{display:none;position:absolute;left:0;right:0;top:64px;background:var(--panel);flex-direction:column;padding:16px 20px;border-bottom:1px solid var(--line);max-height:calc(100vh - 64px);overflow:auto}
+  nav.open{display:flex}
+}
+@media(max-width:680px){
+  .hero{grid-template-columns:1fr;padding:48px 0;gap:28px}
+  .avatar{order:-1;width:180px;height:180px}
+  section{padding:52px 0}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}.js .reveal{opacity:1;transform:none}}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0f22;--panel:#151a36;--line:#2b3263;--text:#eef0ff;--muted:#a7add4;--accent:#3ee6c4;--a2:#9d8cff;--link:#8fd0ff;--on:#07131a}
+[data-theme="light"]{--bg:#f4f5ff;--panel:#fff;--line:#d9dcf5;--text:#171a36;--muted:#50567d;--accent:#007a68;--a2:#5b45d6;--link:#1c5fc0;--on:#fff}
+body{font-family:Sora,"Segoe UI",system-ui,sans-serif;transition:background .4s,color .4s;background-image:radial-gradient(60rem 40rem at 85% -5%,color-mix(in srgb,var(--a2) 24%,transparent),transparent),radial-gradient(50rem 35rem at 0 30%,color-mix(in srgb,var(--accent) 12%,transparent),transparent)}
+header{background:color-mix(in srgb,var(--bg) 75%,transparent);backdrop-filter:blur(12px)}
+#bar{position:absolute;left:0;bottom:-1px;height:3px;width:100%;transform:scaleX(0);transform-origin:left;background:linear-gradient(90deg,var(--accent),var(--a2))}
+nav a{transition:color .25s,border-color .25s}
+section{border:0}
+h2::after{content:"";display:block;width:48px;height:4px;border-radius:4px;margin-top:10px;background:linear-gradient(90deg,var(--accent),var(--a2));transition:width .8s .2s}
+.reveal.in h2::after{width:110px}
+.hero{min-height:calc(100vh - 64px)}
+.hero h1+p{min-height:2.2em;font-weight:600}
+#type{border-right:2px solid var(--accent);padding-right:4px}
+.hero>*{animation:rise .9s both}.hero>:last-child{animation-delay:.2s}
+.avatar{position:relative;width:270px;height:270px;border:0;border-radius:50%;padding:6px;background:conic-gradient(from var(--r),var(--accent),var(--a2),var(--accent));animation:rise .9s .2s both,spin 6s linear infinite;box-shadow:0 0 70px color-mix(in srgb,var(--a2) 45%,transparent)}
+.avatar img{border-radius:50%;background:var(--panel)}
+.card{margin-bottom:16px;background:color-mix(in srgb,var(--panel) 85%,transparent);transition:transform .3s,border-color .3s,box-shadow .3s}
+.grid .card{margin:0}
+.card:hover{transform:translateY(-6px);border-color:var(--a2);box-shadow:0 16px 36px color-mix(in srgb,var(--a2) 22%,transparent)}
+.btn{border-radius:999px;transition:transform .25s,border-color .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 10px 24px color-mix(in srgb,var(--accent) 30%,transparent)}
+.btn.primary{background:linear-gradient(110deg,var(--accent),var(--a2));border-color:transparent}
+.tags span{border-radius:999px;transition:background .25s}.tags span:hover{background:color-mix(in srgb,var(--accent) 20%,transparent)}
+.js .reveal{transform:translateY(36px);transition:opacity .7s,transform .7s}.js .reveal.in{transform:none}
+.js .reveal.in .card{animation:rise .7s backwards;animation-delay:calc(var(--i,0)*90ms)}
+@property --r{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes spin{to{--r:360deg}}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}}
+@media(max-width:680px){.avatar{width:200px;height:200px}.hero{min-height:0}}
+@media(prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>
+:root{--bg:#eef3ff;--panel:#fff;--line:#111a3a;--text:#111a3a;--muted:#3c466b;--accent:#2746e8;--a2:#ff5d8f;--link:#1d38c4;--on:#fff;--pop:#ffd93d}
+[data-theme="dark"]{--bg:#101532;--panel:#1b2250;--line:#dfe5ff;--text:#f3f5ff;--muted:#c0c8ee;--accent:#ffd93d;--a2:#ff5d8f;--link:#9fc0ff;--on:#111a3a;--pop:#2746e8}
+body{background-image:radial-gradient(color-mix(in srgb,var(--text) 14%,transparent) 1.5px,transparent 1.5px);background-size:24px 24px}
+header{background:var(--panel);border-bottom:3px solid var(--line);backdrop-filter:none}
+#bar{background:var(--a2);height:5px}
+h2{display:inline-block;background:var(--pop);color:var(--text);padding:4px 16px;border:3px solid var(--line);transform:rotate(-1.5deg)}
+h2::after{display:none}
+.card,.btn,.timeline{border:3px solid var(--line);box-shadow:6px 6px 0 var(--line);background:var(--panel)}
+.timeline{padding:24px}
+.card,.btn{border-radius:6px;transition:transform .2s,box-shadow .2s}
+.card:hover,.btn:hover{transform:translate(-4px,-4px);border-color:var(--line);box-shadow:10px 10px 0 var(--a2)}
+.btn.primary{background:var(--accent);border-color:var(--line)}
+.tags span{border:2px solid var(--line);border-radius:4px}
+.avatar{border-radius:8px;background:var(--pop);border:3px solid var(--line);padding:0;box-shadow:14px 14px 0 var(--a2);animation:rise .9s both;transform:rotate(3deg);transition:transform .4s}
+.avatar:hover{transform:none}.avatar img{border-radius:4px}
+.js .reveal{transform:translateX(-60px)}.js .reveal:nth-of-type(odd){transform:translateX(60px)}.js .reveal.in{transform:none}
+main{overflow-x:clip}
+@media(prefers-reduced-motion:reduce){.js .reveal{transform:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#home">Prathamesh Watharkar</a>
+    <nav id="nav" aria-label="Main">
+      <a href="#home">Home</a><a href="#about">About</a><a href="#education">Education</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#certifications">Certificates</a><a href="#journey">Journey</a><a href="#contact">Contact</a>
+    </nav>
+    <button class="icon" id="theme" aria-label="Switch between dark and light theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.500 17.500L19 19M5 19l1.500-1.500M17.500 6.500L19 5"/></svg></button>
+    <button class="icon" id="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- ===== Hero ===== -->
+  <section id="home" class="hero">
+    <div>
+      <h1>Prathamesh Prashant Watharkar</h1>
+      <p>Aspiring Full Stack Java Developer | Ai Agent | Python | HTML</p>
+      <p class="muted">Third-Year Computer Science Engineering student from Kashti, building projects in Java and Python and learning cloud and DevOps practices.</p>
+      <div class="actions">
+        <a class="btn primary" href="https://drive.google.com/uc?export=download&id=16BHVD1CKZQvSx9C2fU9RgyrIyE__MgWL">Download Resume</a>
+        <a class="btn" href="#projects">View Projects</a>
+        <a class="btn" href="https://github.com/PrathameshWatharkar" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn" href="https://www.linkedin.com/in/prathamesh-watharkar-a0646338b/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+    <!-- PHOTO: put profile.jpg in the same folder as this file -->
+    <div class="avatar"><img src="Photo.jpeg" alt="Prathamesh Watharkar"
+      data-fallback="https://media.licdn.com/dms/image/v2/D4D35AQGHu0nquw-fPQ/profile-framedphoto-shrink_400_400/B4DZ.ATE6lIEAU-/0/1784563912832?e=1798531200&amp;v=beta&amp;t=4AQKJKhPLn-mPmDTxe-z7R_FwwLc43uqxxRzwv9vZ-E"></div>
+  </section>
+
+  <section id="about" class="reveal">
+    <h2>About me</h2>
+    <p>
+
+Hi ! I'm <b>Prathamesh Watharkar </b>, an enthusiastic and passionate aspiring IT professional with a strong interest in Cloud Computing, DevOps, and Software Development.
+
+I am currently pursuing the <b>Cloud & DevOps Internship Program </b>– Batch 6 at Eduspark International Pvt. Ltd., where I am developing my technical knowledge through structured learning and hands-on practical experience.
+
+I have been exploring technologies such as Python, Linux, Git & GitHub, Computer Networking, and AWS Cloud Services. I enjoy learning new technologies, solving problems, and building practical projects that strengthen my development skills.
+
+My goal is to become a skilled Cloud & DevOps Engineer and continuously grow in the technology industry.
+
+Welcome to my portfolio! Here, you can explore my skills, projects, learning journey, and achievements.</p>
+    <p class="muted">My interests are software development, cloud computing and DevOps. I am currently strengthening these through hands-on practicals and team projects.</p>
+  </section>
+
+  <section id="education" class="reveal">
+    <h2>Education</h2>
+    <div class="card">
+      <h3>Bachelor of Engineering, Computer Science and Engineering</h3>
+      <p>HSBPT, Kashti</p>
+      <p class="muted">Currently in 3rd year</p>
+    </div>
+    <b></b>
+    <div class="card">
+      <h3>HSC</h3>
+      <p>B.K Shinde Institude Jamkhed </p>
+      <p class="muted"></p>
+    </div>
+
+     <div class="card">
+      <h3>SSC</h3>
+      <p>L.N Hoshing Jamkhed</p>
+      <p class="muted"></p>
+    </div>
+  </section>
+
+  <section id="experience" class="reveal">
+    <h2>Experience</h2>
+    <div class="timeline">
+      <p class="status">December 2026 – January 2027 (ongoing)</p>
+      <h3>Cloud Application Developer Intern</h3>
+      <p>MIDC Skill Development Centre (SDC), Pune<br>Eduspark International Pvt. Ltd.</p>
+      <p class="muted">An industry-oriented internship on cloud computing, application development and DevOps, with instructor-led demonstrations, hands-on practicals and team-based projects.</p>
+      <ul class="muted">
+        <li>Practising implementation and troubleshooting in guided lab work.</li>
+        <li>Contributing to project development with a team.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== Skills: edit the data-tags lists (separated by |) ===== -->
+  <section id="skills" class="reveal">
+    <h2>Technical skills</h2>
+    <p class="muted">Technologies I have studied or practised.</p><br>
+    <div class="grid">
+      <div class="card" data-tags="Java|Python"><h3>Programming</h3></div>
+      <div class="card" data-tags="HTML|CSS"><h3>Frontend</h3></div>
+      <div class="card" data-tags="MySQL"><h3>Database</h3></div>
+      <div class="card" data-tags="AWS EC2|S3|IAM|VPC|RDS"><h3>Cloud</h3></div>
+      <div class="card" data-tags="Git|GitHub|Docker|Jenkins|Terraform"><h3>DevOps</h3></div>
+      <div class="card" data-tags="Linux|Windows"><h3>Operating systems</h3></div>
+      <div class="card" data-tags="VS Code | Sublime Text"><h3>Tools</h3></div>
+    </div>
+  </section>
+
+  <!-- ===== Projects. Live demo: add <a class="btn" href="URL">Live demo</a> ===== -->
+  <section id="projects" class="reveal">
+    <h2>Projects</h2>
+    <div class="grid">
+      <article class="card project">
+        <h3>Discord Moderation Bot</h3>
+        <p><strong>Problem:</strong> Manual server moderation is slow, and spam and disruptive users affect the community.</p>
+        <p class="muted">A Python bot that automates moderation to keep a server safe and organised.</p>
+        <ul><li>Developed the bot and connected it through the Discord API.</li><li>Implemented moderation commands and automated message moderation.</li><li>Tested and debugged its features.</li></ul>
+        <div class="tags"><span>Python</span><span>discord.py</span><span>Discord API</span><span>VS Code</span></div>
+        <a class="btn" href="https://github.com/PrathameshWatharkar/Laugh_Mamer_Bot" target="_blank" rel="noopener">View code on GitHub</a>
+      </article>
+      <article class="card project">
+        <h3>Student Management System</h3>
+        <p><strong>Problem:</strong> Managing student records by hand takes time and invites errors.</p>
+        <p class="muted">An object-oriented application to add, view, update and delete student details.</p>
+        <ul><li>Designed and developed the system.</li><li>Applied classes and objects.</li><li>Wrote the record management functions.</li></ul>
+        <div class="tags"><span>Java</span><span>OOP</span></div>
+        <a class="btn" href="https://github.com/PrathameshWatharkar/Student-Management-System-Java-OOP-Project" target="_blank" rel="noopener">View code on GitHub</a>
+      </article>
+   
+    </div>
+  </section>
+
+  <section id="certifications" class="reveal">
+    <h2>Certifications and achievements</h2>
+    <div class="card"><p class="muted">Python Programming | AI Agentic | Java Programming</p></div>
+  </section>
+
+  <section id="journey" class="reveal">
+    <h2>Learning journey</h2>
+    <p class="muted">Areas covered in my Cloud Application Developer internship.</p><br>
+    <div class="grid">
+      <div class="card"><h3>Cloud and Systems</h3><p>Learn cloud computing fundamentals, AWS services, Linux commands, networking concepts, IP addressing, DNS, and server administration. Explore cloud deployment and infrastructure management.</p></div>
+      <div class="card"><h3>Application development</h3><p>Develop programming skills using Python, HTML, CSS, and JavaScript. Learn object-oriented programming, database fundamentals, responsive web design, and build practical projects.</p></div>
+      <div class="card"><h3>DevOps practice</h3><p>Understand Git and GitHub for version control, explore Docker and containerization, learn CI/CD fundamentals, and gain knowledge of automation, application deployment, and monitoring.</p></div>
+    </div>
+  </section>
+
+  <section id="contact" class="reveal">
+    <h2>Let’s talk</h2>
+    <p>I am interested in software development opportunities and happy to discuss my projects.</p>
+    <p><a href="mailto:watharkarprathmesh5555@gmail.com">watharkarprathmesh5555@gmail.com</a></p>
+    <div class="actions">
+      <a class="btn primary" href="mailto:watharkarprathmesh5555@gmail.com?subject=Opportunity%20for%20Prathamesh">Email me</a>
+      <a class="btn" href="https://www.linkedin.com/in/prathamesh-watharkar-a0646338b/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://github.com/PrathameshWatharkar" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn" href="https://drive.google.com/file/d/16BHVD1CKZQvSx9C2fU9RgyrIyE__MgWL/view?usp=sharing" target="_blank" rel="noopener">View resume</a>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap muted">
+  <p>© <span id="year">2026</span> Prathamesh Prashant Watharkar</p>
+  <p><a href="https://github.com/PrathameshWatharkar">GitHub</a> &nbsp; <a href="https://www.linkedin.com/in/prathamesh-watharkar-a0646338b/">LinkedIn</a> &nbsp; <a href="mailto:watharkarprathmesh5555@gmail.com">Email</a></p>
+</footer>
+<button class="icon" id="top" aria-label="Back to top"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+
+<script>
+const $ = s => document.querySelector(s);
+const root = document.documentElement, nav = $('#nav'), menu = $('#menu'), toTop = $('#top');
+const links = [...nav.querySelectorAll('a')];
+
+/* Build skill tags */
+document.querySelectorAll('[data-tags]').forEach(card => {
+  const box = document.createElement('div');
+  box.className = 'tags';
+  card.dataset.tags.split('|').forEach(t => box.appendChild(document.createElement('span')).textContent = t);
+  card.appendChild(box);
+});
+
+/* Photo: profile.jpg, then the LinkedIn link, then initials */
+const img = $('.avatar img');
+function photoFailed() {
+  if (img.dataset.fallback) { img.src = img.dataset.fallback; delete img.dataset.fallback; }
+  else img.replaceWith('PW');
+}
+img.onerror = photoFailed;
+if (img.complete && !img.naturalWidth) photoFailed();
+
+/* Theme toggle (remembered when the browser allows it) */
+try { root.dataset.theme = localStorage.getItem('theme') || 'dark'; } catch (e) {}
+$('#theme').onclick = () => {
+  root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+  try { localStorage.setItem('theme', root.dataset.theme); } catch (e) {}
+};
+
+/* Mobile menu */
+function setMenu(open) {
+  nav.classList.toggle('open', open);
+  menu.setAttribute('aria-expanded', open);
+}
+menu.onclick = () => setMenu(!nav.classList.contains('open'));
+links.forEach(a => a.addEventListener('click', () => setMenu(false)));
+addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+
+/* Active link and back-to-top */
+function onScroll() {
+  let current = 'home';
+  document.querySelectorAll('section').forEach(s => { if (s.getBoundingClientRect().top <= 140) current = s.id; });
+  if (innerHeight + scrollY >= document.body.scrollHeight - 4) current = 'contact';
+  links.forEach(a => a.classList.toggle('active', a.hash === '#' + current));
+  toTop.classList.toggle('show', scrollY > 500);
+}
+addEventListener('scroll', onScroll, { passive: true });
+toTop.onclick = () => scrollTo({ top: 0 });
+onScroll();
+
+/* Scroll reveal */
+if ('IntersectionObserver' in window) {
+  root.classList.add('js');
+  const seen = new IntersectionObserver(entries => entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); seen.unobserve(e.target); }
+  }), { threshold: 0.05 });
+  document.querySelectorAll('.reveal').forEach(el => seen.observe(el));
+}
+
+$('#year').textContent = new Date().getFullYear();
+</script>
+<script>
+document.querySelectorAll('.reveal').forEach(s=>s.querySelectorAll('.card').forEach((c,i)=>c.style.setProperty('--i',i)));
+const pb=document.createElement('div');pb.id='bar';document.querySelector('header').appendChild(pb);
+const prog=()=>pb.style.transform=`scaleX(${scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)})`;
+addEventListener('scroll',prog,{passive:true});prog();
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const roles=['Aspiring Full Stack Java Developer','Cloud & DevOps learner','Python programmer'];
+  const p=document.querySelector('.hero h1+p');p.innerHTML='<span id="type"></span>';
+  const t=p.firstChild;let r=0,n=0,d=1;
+  (function tick(){n+=d;t.textContent=roles[r].slice(0,n);let w=d>0?70:35;
+    if(n===roles[r].length){d=-1;w=1600}else if(!n){d=1;r=(r+1)%roles.length;w=300}
+    setTimeout(tick,w)})();
+}
+</script>
+</body>
+</html>
